@@ -68,7 +68,15 @@ If both the files are built successfully, the project is built! Congrats!
 
 16. Now open "EXT_to_TCMP_Participant.hdbflowgraph" and click on the "Execute" command. After the flowgraph is executed, data will be moved from the EXT.CS_STAGEPARTICIPANT table to the TCMP.CS_STAGEPARTICIPANT table.
 
-This completes the migration of the data from a remote data source to the TCMP table.
 
+This completes the migration of the data from a remote data source to the TCMP stage table.
+
+Next, we will see how to move the data from the TCMP stage table to the SAP Commissions main table (which is also in TCMP schema). To achieve this we need to trigger SAP Commission pipeline. The execution of Commission pipeline moves the data from TCMP stage table to TCMP main table. There are have two options to trigger Commission pipeline:
+
+Option 1 - Call SAP Commission Odata API. This option is available with SAP Commission 1905 release.
+
+Option 2 - Create a flowgraph using Web IDE which use the Odata remote source. This option is available with SAP Commission 1908 release only.
+
+As currently we are having only 1905 release in production we will elaborate how to use Option 1 to trigger the pipeline. Later once 1908 release is available to customer we will enhance the document to describe Option 2.
 
 
