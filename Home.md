@@ -1,9 +1,9 @@
-# commission_sdi
-Web IDE Project for Data Integration with SAP Commissions Using SDI:
+
+## Web IDE Project for Data Integration with SAP Commissions Using SDI
 
 This article explains how to import the SDI project in your local workspace and create a working data integration solution using SDI. Once all the steps are completed successfully, you will be able to build a Web IDE project which will move the data from the remote data source (in this example: Flat File) to a physical table in EXT Schema. This is followed by moving the data from EXT schema to the TCMP the Schema. In this example, we will use the CS_STAGEPARTICIPANT file for data integration. We will use Extract, Load, and Transform pattern.
 
-Following are the steps:
+### Following are the steps:
 
 1. Connect the DP Agent to the SDI server and enable the File Adapter.
 Refer to these videos if you are performing this step for the first time:
@@ -42,7 +42,9 @@ Refer to these videos if you are performing this step for the first time:
 
 9. Right click on the project and go to "Project Settings". Select the Space entry and Save the setting. (There should be only one Space listed in the drop-down.) When we deploy the project, this space information is used to create Run Time Objects.
 
-10. Expand the project. Select the "HDBParticipant" node and right-click to select "Modeling Action" > "Add Externa SAP Hana Service". We need to create this service to access the table in EXT and TCMP Schema. Web IDE project creates a HDI container to access the HANA DB. It creates technical users to access the database(HDI container). These users only have access to the HDI container. We need to: 1. Create the service to access data from EXT and TCMP schema from Web IDE artifacts (which this step will accomplish). 2. Create synonym for the EXT and TCMP tables as Web IDE artifacts (flowgraphs) can access these tables only via synonym and not directly. We will handle synonym in later steps.
+10. Expand the project. Select the "HDBParticipant" node and right-click to select "Modeling Action" > "Add Externa SAP Hana Service". We need to create this service to access the table in EXT and TCMP Schema. Web IDE project creates a HDI container to access the HANA DB. It creates technical users to access the database(HDI container). These users only have access to the HDI container. We need to: 
+* Create the service to access data from EXT and TCMP schema from Web IDE artifacts (which this step will accomplish). 
+* Create synonym for the EXT and TCMP tables as Web IDE artifacts (flowgraphs) can access these tables only via synonym and not directly. We will handle synonym in later steps.
 
 10. In the popup dialog box for "Add External SAP Hana Service", set User Provided Service Name as "ServiceParticipant" and provide rest of the information.
 
