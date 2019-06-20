@@ -91,6 +91,7 @@ Basic Authorization -> user Commission Admin User and Password
 
 Sample Payload Validate and Transfer ->
 
+
 {
 "StartDateScheduled": "2019-06-06T14:57:00Z",
 "TraceLevel": null,
@@ -110,6 +111,8 @@ Sample Payload Validate and Transfer ->
 "RunMode": "all",
 "Module": "OrganizationData"
 }
+
+
 
 
 Description of the payload data ->
