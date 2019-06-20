@@ -85,9 +85,13 @@ As currently we are having only 1905 release in production we will elaborate how
 Use the following details:
 
 OData API Details
+
 URL -> https://<commissionshostname>:447/TrueComp-SaaS/CommissionsService.svc/PipelineRuns
+
 Method -> POST
+
 Basic Authorization -> user Commission Admin User and Password
+
 
 Sample Payload Validate and Transfer ->
 
