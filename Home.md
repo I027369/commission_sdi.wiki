@@ -81,4 +81,75 @@ Option 2 - Create a flowgraph using Web IDE which use the Odata remote source. T
 
 As currently we are having only 1905 release in production we will elaborate how to use Option 1 to trigger the pipeline. Later once 1908 release is available to customer we will enhance the document to describe Option 2.
 
+7.	Execute Commissions Pipeline by calling Commissions API service with the respective payload using Google Postman or any REST API Client tools.     
+Use the following details:
 
+OData API Details
+URL -> https://<commissionshostname>:447/TrueComp-SaaS/CommissionsService.svc/PipelineRuns
+Method -> POST
+Basic Authorization -> user Commission Admin User and Password
+
+Sample Payload Validate and Transfer ->
+
+{
+"StartDateScheduled": "2019-06-06T14:57:00Z",
+"TraceLevel": null,
+"SkipAnalyzeSchema": null,
+"SqlLogging": null,
+"DebugContext": null,
+"Command": "Import",
+"StageType": "ValidateAndTransfer",
+"CalendarName": "Main Monthly Calendar",
+"Period": {
+"Calendar": {
+"Name": "Main Monthly Calendar"
+},
+"Name": "April 2019"
+},
+"BatchName": "BATCH1",
+"RunMode": "all",
+"Module": "OrganizationData"
+}
+
+
+Description of the payload data ->
+
+CalendarName 	String	Calendar name
+
+StageType
+	String
+	Stage Type name
+
+Revalidate
+	String
+	ReValidate the relevant stage records. Valid values are : all, onlyError
+
+TraceLevel optional
+	String
+	Options to trace(log) the pipeline process. Available options are 'profile'-Performance Statistics,'internal'-Verbose Logging. You can pass multiple option as comma separated string.
+
+-	String 	Default value: status
+
+SqlLogging optional
+	Boolean	Allow sql logging for Pipeline process.
+
+-	Boolean
+	Default value: false
+
+StartDateScheduled optional
+	String
+	Date when pipeline job starts. Only passed to submit job for future date.
+
+UserId optional
+	String
+	User who submitted the pipeline job.
+
+BatchName
+	String
+	Reset only specific data which are imported with this batchName.
+
+Module 	String
+	Reset only specific data which are from module specified by Module name. Valid values are: TransactionalData, OrganizationData , ClassificationData, PlanRelatedData or PlanRelatedData
+
+RunMode 	String
+	Run mode of the import job. i.e. all
