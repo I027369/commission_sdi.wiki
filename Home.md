@@ -86,7 +86,7 @@ Use the following details:
 
 OData API Details
 
-URL -> https://<commissionshostname>:447/TrueComp-SaaS/CommissionsService.svc/PipelineRuns
+URL -> https://commissions_base_url:447/TrueComp-SaaS/CommissionsService.svc/PipelineRuns
 
 Method -> POST
 
