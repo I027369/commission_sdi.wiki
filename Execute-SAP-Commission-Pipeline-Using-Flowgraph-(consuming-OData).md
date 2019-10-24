@@ -15,7 +15,7 @@ c) Commission application password
 
 
 
-CREATE REMOTE SOURCE "Odata_Pipeline_CTL"
+CREATE REMOTE SOURCE "Odata_Pipeline"
                 ADAPTER "ODataAdapter" AT LOCATION DPSERVER
                                 CONFIGURATION '<?xml version="1.0" encoding="UTF-8"?>
 <ConnectionProperties name="UI">
