@@ -13,6 +13,9 @@ a) Commission Odata API URL - it may look something like this "https://XXXX.call
 b) Commission application user 
 c) Commission application password
 
+After successful creation, double click on the newly created remote source and expand the pipeline entities
+
+![Odata Remote Source](https://github.com/I027369/commission_sdi/blob/master/Odata%20Remote%20Source.png)
 
 
 CREATE REMOTE SOURCE "Odata_Pipeline"
@@ -42,5 +45,7 @@ CREATE REMOTE SOURCE "Odata_Pipeline"
               <password>**commission passed**</password>
        </CredentialEntry>';
 
-3. Create virtual table - Double click on the remote source and expand the Odata entity tree to select the pipeline entity. Create the virtual table for the pipeline Odata entity
+3. Create virtual table -  Select the pipeline entity. Create the virtual table for the pipeline Odata entity
+
+
  
