@@ -68,7 +68,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE  ON "TCMP"."CS_STAGEPARTICIPANT" to MIGRATE
 To use the grant file - In the Web IDE project, right click on the "src" folder and create a new grant file with ".hdbgrants" extension. Paste the content of the following file in your grant file.
 https://github.com/I027369/commission_sdi/blob/master/Web%20IDE%20Grant%20File.pdf
 
-if you inspect the file, you will find that it is providing the privileges to the Web IDE users. Till this step there is no object from TCMP schema is introduced. TCMP object will introduced in step 16.
+if you inspect the file, you will find that it is providing the privileges to the Web IDE users. Till this step there are no objects from TCMP schema are introduced. TCMP object will introduced in step 16.
 
 For general help documentation on grant files, check following URL
 https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/f49c1f5c72ee453788bf79f113d83bf9.html
