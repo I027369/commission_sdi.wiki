@@ -13,37 +13,13 @@ a) Commission Odata API URL - it may look something like this "https://XXXX.call
 b) Commission application user 
 c) Commission application password
 
+Use the following SQL command to create the remote source
 After successful creation, double click on the newly created remote source and expand the pipeline entities
 
 ![Odata Remote Source](https://github.com/I027369/commission_sdi/blob/master/Odata%20Remote%20Source.png)
 
 
-CREATE REMOTE SOURCE "Odata_Pipeline"
-                ADAPTER "ODataAdapter" AT LOCATION DPSERVER
-                                CONFIGURATION '<?xml version="1.0" encoding="UTF-8"?>
-<ConnectionProperties name="UI">
-  <PropertyEntry name="URL">https://<Commission base URL>/TrueComp-SaaS/CommissionsService.svc</PropertyEntry>
-  <PropertyEntry name="proxyserver"></PropertyEntry>
-  <PropertyEntry name="proxyport"></PropertyEntry>
-  <PropertyEntry name="truststore"></PropertyEntry>
-  <PropertyEntry name="isfiletruststore"></PropertyEntry>
-  <PropertyEntry name="supportformatquery">true</PropertyEntry>
-  <PropertyEntry name="requireCSRFheader"></PropertyEntry>
-  <PropertyEntry name="CSRFheadername"></PropertyEntry>
-  <PropertyEntry name="CSRFheaderfetchvalue"></PropertyEntry>
-  <PropertyEntry name="supportdatefunctions"></PropertyEntry>
-  <PropertyEntry name="shownavigationproperties"></PropertyEntry>
-  <PropertyEntry name="supportEncodingGzip"></PropertyEntry>
-  <PropertyEntry name="followRedirects"></PropertyEntry>
-  <PropertyEntry name="extraconnectionparameters"></PropertyEntry>
-  <PropertyEntry name="verifyServerCertificate"></PropertyEntry>
-</ConnectionProperties>
-'
-                WITH CREDENTIAL TYPE 'PASSWORD' USING
-       '<CredentialEntry name="password">
-              <user>**commission user**</user>
-              <password>**commission passed**</password>
-       </CredentialEntry>';
+
 
 3. Create virtual table -  Select the pipeline entity. Create the virtual table for the pipeline Odata entity
 
