@@ -1,4 +1,4 @@
-This page describes how to use the SDI flowgraph to trigger Commission Pipeline by consuming Odata API. The reason to execute Commission Pipeline is to move the data from TCMP stage tables to TCMP main tables. The pre-requisite is to have the data is already populated in the stage table having the batch name.
+This page describes how to use the SDI flowgraph to create a Commission Pipeline run to import the data by consuming Odata API. The reason to execute Commission Pipeline run is to move the data from TCMP stage tables to TCMP main tables. The pre-requisite is to have the data already in the stage table with the batch name information.
 
 Following are the steps to create the flowgraph
 
@@ -56,3 +56,4 @@ In the procedure name select the synonym which you created in step 6. In the map
 ![flowgraph configuration](https://github.com/I027369/commission_sdi/blob/master/Flowgraph%20Configuration.png)
 
 
+8. Save and deploy the flowgraph. Execute the flowgraph to create a new Pipeline run to import the data from stage table to main table.
