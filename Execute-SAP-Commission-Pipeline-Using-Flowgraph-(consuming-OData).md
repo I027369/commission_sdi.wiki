@@ -14,6 +14,8 @@ b) Commission application user
 c) Commission application password
 
 Use the following SQL command to create the remote source
+https://github.com/I027369/commission_sdi/blob/master/Remote%20Source.pdf
+
 After successful creation, double click on the newly created remote source and expand the pipeline entities
 
 ![Odata Remote Source](https://github.com/I027369/commission_sdi/blob/master/Odata%20Remote%20Source.png)
@@ -21,7 +23,7 @@ After successful creation, double click on the newly created remote source and e
 
 
 
-3. Create virtual table -  Select the pipeline entity. Create the virtual table for the pipeline Odata entity
+3. Create virtual table -  Select the pipeline entity and create the virtual table for the pipeline Odata entity
 
 
  
