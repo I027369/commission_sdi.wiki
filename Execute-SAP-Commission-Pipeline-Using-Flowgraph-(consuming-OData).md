@@ -21,7 +21,7 @@ After successful creation, double click on the newly created remote source and e
 ![Odata Remote Source](https://github.com/I027369/commission_sdi/blob/master/Odata%20Remote%20Source.png)
 
 
-
+Troubleshoot - if your remote source does not return the pipeline entities as shown above and gives error then one of the reasons could be that there is forward proxy provisioned for your Hana server in the data center. So get the forward proxy name and port by creating a ticket and add those details in the SQL command.
 
 3. Create virtual table -  Select the pipeline entity and create the virtual table for the pipeline Odata entity.
 In this example we created virtual table in the EXT schema with name "VT_Pipeline"
@@ -40,5 +40,12 @@ https://github.com/I027369/commission_sdi/blob/master/Pipeline%20Procedure.pdf
 You can execute the store procedure to check if it is working and able to insert the data in the virtual table. If run successfully you can find a new record will be created in the Commission Pipeline run. You can also find this record in the Pipeline Summary UI on SAP Commission application. 
 
 5. Provide Grant - Now we need to provide "Execute" grant on the stored procedure to the Web IDE user. You can see the following grant file as an example. 
+https://github.com/I027369/commission_sdi/blob/master/GrantFile.pdf
 
-6. Create Flowgraph - In your Web IDE project create a new flowgraph. Using the Add Node palette get the Procedure Node. 
+Documentation for the roles and privileges file 
+https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/f7381ccf4bc644f286ac72cc54a43478.html
+
+6. Create Synonym - create a new synonym for the stored procedure. So that you can use this in the flowgraph. In this example we created the stored procedure synonym with name - "Synonym_Pipelinerun"
+
+7. Create Flowgraph - In your Web IDE project create a new flowgraph. Using the Add Node palette get the Procedure Node. 
+
