@@ -1,11 +1,11 @@
 
 ## Web IDE Project for Data Integration with SAP Commissions Using SDI.
 
-This article explains how to import the SDI project in your local workspace and create a working data integration solution using SDI. Once all the steps are completed successfully, you will be able to build a Web IDE project which will move the data from the remote data source (in this example: Flat File) to a physical table in EXT Schema. This is followed by moving the data from EXT schema to the TCMP the Schema. In this example, we will use the CS_STAGEPARTICIPANT file for data integration. We will use Extract, Load, and Transform pattern.
+This page explains how to import the SDI project in your local workspace and create a working data integration solution using SDI. Once all the steps are completed successfully, you will be able to build a Web IDE project which will move the data from the remote data source (in this example: Flat File) to a physical table in EXT Schema. This is followed by moving the data from EXT schema to the TCMP the Schema. In this example, we will use the CS_STAGEPARTICIPANT file for data integration. We will use Extract, Load, and Transform pattern.
 
 ### Following are the steps:
 
-1. Connect the DP Agent to the SDI server and enable the File Adapter.
+1. This step is done on the on-premise system typically it is customer's own server. Install and connect DP Agent to the SDI server and enable the File Adapter.
 Refer to these videos if you are performing this step for the first time:
 
     https://www.youtube.com/watch?v=4anKSVRrHh0&t=379s
@@ -20,7 +20,7 @@ Refer to these videos if you are performing this step for the first time:
 
     c.	Enter access token
 
-2. Download the CS_STAGEPARTICIPANT.txt in the root directory (as set up in the previous step). This file contains sample data.  It acts as the source data in this example.
+2. Download the CS_STAGEPARTICIPANT.txt in the root directory (as set up in the previous step) where DP agent is installed. This file contains sample data.  It acts as the source data in this example.
 
 3. We also need to create the metadata file(.cfg) for the source data file to migrate the data. Execute the following command to create the metadata file and replace the root directory information in the previous step:
 "createfileformat.bat -file <<rootdirectory>>\CS_STAGEPARTICIPANT.txt -cfgdir <<rootdirectory>> -firstRowAsColumnName true"
@@ -29,10 +29,12 @@ Refer to these videos if you are performing this step for the first time:
 
   The resulting configuration file will look something like CS_STAGEPARTICIPANT.txt.cfg. (This file is attached only for reference. Do not use this file as is because it will not work without modifications in your environment.)
 
- 4. Create a remote source in the HANA DB as explained in the video.
+Note - Next steps you need to perform on the Cloud Hana system. You should have all the user and provisioning details before hand.
+
+ 4. Create a remote source in the HANA DB as explained in the video (link is available in Step 1).
     Note: While creating the remote source in the DB Explorer, you need to provide a SharePoint login in HANA. You can use any dummy username and password (though it is not relevant, you cannot save the configuration without providing a dummy value).
 
-5. Create a virtual table named VT_CS_STAGEPARTICIPANT in EXT Schema as shown in the video. Check if you can view the data using the Open Data feature of the DB Explorer.
+5. Create a virtual table named VT_CS_STAGEPARTICIPANT in EXT Schema as shown in the video (link is available in Step 1). Check if you can view the data using the Open Data feature of the DB Explorer.
 
 6. Create a physical table in the EXT schema named CS_STAGEPARTICIPANT. It should have the same structure as the VT_CS_STAGEPARTICIPANT virtual table. You can use a similar command such as, CREATE TABLE  "EXT"."CS_STAGEPARTICIPANT" ,  "EXT"."VT_CS_STAGEPARTICIPANT". The idea is to create a flowgraph and first move the data from the virtual table (created in previous step) to the physical table created in this step.
 
@@ -46,9 +48,15 @@ Refer to these videos if you are performing this step for the first time:
 * Create the service to access data from EXT and TCMP schema from Web IDE artifacts (which this step will accomplish). 
 * Create synonym for the EXT and TCMP tables as Web IDE artifacts (flowgraphs) can access these tables only via synonym and not directly. We will handle synonym in later steps.
 
+![HDI Container Access](https://github.com/I027369/commission_sdi/blob/master/Container%20Access.png)
+
 10. In the popup dialog box for "Add External SAP Hana Service", set User Provided Service Name as "ServiceParticipant" and provide rest of the information.
 
-11. Open the DB Explorer and Login to your tenant database. Open the SQL Console and execute the following SQL statements:
+11. As mentioned earlier, the Web IDE project creates technical users. In this project, it creates the "MIGRATEPARTICIPANT_HDI_HDBPARTICIPANT_1#OO" user, and therefore in this step, access is provided to this user to access EXT and TCMP tables. Note: The Web IDE flowgraphs can only access these table via synonyms which we will create in next step.
+
+You can provide the grant to the synonym by either executing the SQL command directly or using the grant file in the Web IDE project.
+
+To execute the SQL command - Open DB Explorer and Login to your tenant database. Open the SQL Console and execute the following SQL statements:
 
 GRANT SELECT, INSERT, UPDATE, DELETE  ON "EXT"."VT_CS_STAGEPARTICIPANT" TO MIGRATEPARTICIPANT_HDI_HDBPARTICIPANT_1#OO;
 
@@ -56,7 +64,15 @@ GRANT SELECT, INSERT, UPDATE, DELETE  ON "EXT"."CS_STAGEPARTICIPANT" to MIGRATEP
 
 GRANT SELECT, INSERT, UPDATE, DELETE  ON "TCMP"."CS_STAGEPARTICIPANT" to MIGRATEPARTICIPANT_HDI_HDBPARTICIPANT_1#OO;
 
-As mentioned earlier, the Web IDE project creates technical users. In this project, it creates the "MIGRATEPARTICIPANT_HDI_HDBPARTICIPANT_1#OO" user, and therefore in this step, access is provided to this user to access EXT and TCMP tables. Note: The Web IDE flowgraphs can only access these table via synonyms which we will create in next step.
+
+To use the grant file - In the Web IDE project, right click on the "src" folder and create a new grant file with ".hdbgrants" extension. Paste the content of the following file in your grant file.
+https://github.com/I027369/commission_sdi/blob/master/Web%20IDE%20Grant%20File.pdf
+
+if you inspect the file, you will find that it is providing the privileges to the Web IDE users. Till this step there is no object from TCMP schema is introduced. TCMP object will introduced in step 16.
+
+For general help documentation on grant files, check following URL
+https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/f49c1f5c72ee453788bf79f113d83bf9.html
+
 
 12. Go back to the Web IDE project and expand the "HDBParticipant" node. Open the "syn_participant.hdbsynonym" file by clicking on it. In the database column, replace the name of the dabase from "SMF0001LAB" to the required database name (your database), and save the file.
 
@@ -77,86 +93,7 @@ Next, we will see how to move the data from the TCMP stage table to the SAP Comm
 
 Option 1 - Call SAP Commission Odata API. This option is available with SAP Commission 1905 release.
 
-Option 2 - Create a flowgraph using Web IDE which use the Odata remote source. This option is available with SAP Commission 1908 release only.
-
-As currently we are having only 1905 release in production we will elaborate how to use Option 1 to trigger the pipeline. Later once 1908 release is available to customer we will enhance the document to describe Option 2.
-
-7.	Execute Commissions Pipeline by calling Commissions API service with the respective payload using Google Postman or any REST API Client tools.     
-Use the following details:
-
-OData API Details
-
-URL -> https://commissions_base_url:447/TrueComp-SaaS/CommissionsService.svc/PipelineRuns
-
-Method -> POST
-
-Basic Authorization -> user Commission Admin User and Password
+Option 2 - Create a flowgraph using Web IDE which use the Odata remote source. This option is available with SAP Commission 1908 release only. To get more information check following link
+https://github.com/I027369/commission_sdi/wiki/Execute-SAP-Commission-Pipeline-Using-Flowgraph-(consuming-OData)
 
 
-Sample Payload Validate and Transfer ->
-
-
-{
-"StartDateScheduled": "2019-06-06T14:57:00Z",
-"TraceLevel": null,
-"SkipAnalyzeSchema": null,
-"SqlLogging": null,
-"DebugContext": null,
-"Command": "Import",
-"StageType": "ValidateAndTransfer",
-"CalendarName": "Main Monthly Calendar",
-"Period": {
-"Calendar": {
-"Name": "Main Monthly Calendar"
-},
-"Name": "April 2019"
-},
-"BatchName": "BATCH1",
-"RunMode": "all",
-"Module": "OrganizationData"
-}
-
-
-
-
-Description of the payload data ->
-
-CalendarName 	String	Calendar name
-
-StageType
-	String
-	Stage Type name
-
-Revalidate
-	String
-	ReValidate the relevant stage records. Valid values are : all, onlyError
-
-TraceLevel optional
-	String
-	Options to trace(log) the pipeline process. Available options are 'profile'-Performance Statistics,'internal'-Verbose Logging. You can pass multiple option as comma separated string.
-
--	String 	Default value: status
-
-SqlLogging optional
-	Boolean	Allow sql logging for Pipeline process.
-
--	Boolean
-	Default value: false
-
-StartDateScheduled optional
-	String
-	Date when pipeline job starts. Only passed to submit job for future date.
-
-UserId optional
-	String
-	User who submitted the pipeline job.
-
-BatchName
-	String
-	Reset only specific data which are imported with this batchName.
-
-Module 	String
-	Reset only specific data which are from module specified by Module name. Valid values are: TransactionalData, OrganizationData , ClassificationData, PlanRelatedData or PlanRelatedData
-
-RunMode 	String
-	Run mode of the import job. i.e. all
