@@ -50,7 +50,7 @@ https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/f7381c
 7. Create Flowgraph - In your Web IDE project create a new flowgraph. Using the Add Node palette get the Procedure Node. 
 ![Procedure Flowgraph](https://github.com/I027369/commission_sdi/blob/master/Flowgraph.png)
 
-Now configure the Procedure node 
+Now configure the Procedure node 👎 
 In the procedure name provide select the synonym which you created in step 6. In the mapping/value column provide the batch name (from stage table data) value. This will go as parameter value to the stored procedure at the runtime. This batch name will be used by the Commission Pipeline to work with the stage data.
 
 ![flowgraph configuration](https://github.com/I027369/commission_sdi/blob/master/Flowgraph%20Configuration.png)
