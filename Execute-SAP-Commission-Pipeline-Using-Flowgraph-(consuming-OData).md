@@ -26,7 +26,7 @@ After successful creation, double click on the newly created remote source and e
 3. Create virtual table -  Select the pipeline entity and create the virtual table for the pipeline Odata entity.
 In this example we created virtual table in the EXT schema with name "VT_Pipeline"
 
-https://github.com/I027369/commission_sdi/blob/master/Pipeline%20Virtual%20Table.png
+![Virtual table ](https://github.com/I027369/commission_sdi/blob/master/Pipeline%20Virtual%20Table.png)
 
 
 4. Now we need to enter a new record in the virtual table which we created in the previous step. It will create a new pipeline execution schedule. For this activity we will create a new stored procedure in the EXT schema with the name "PipelineRun" as shown in the following link. The procedure inserts a new record in the "VT_Pipeline" virtual table. This stored procedure takes the parameter for batch name which we will pass to procedure when we create flowgraph. Depending on the use case you can already provide the batch name in the procedure. If you inspect the stored procedure you will find that in the procedure we are setting value of various parameter like start date schedule to be 30 seconds from the current time.
