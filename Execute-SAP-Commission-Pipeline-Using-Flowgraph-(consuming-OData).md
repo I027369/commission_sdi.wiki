@@ -7,11 +7,11 @@ Following are the steps to create the flowgraph
 CREATE ADAPTER "**ODataAdapter"** PROPERTIES ' display_name=OData Adapter;description=OData Adapter' AT LOCATION DPSERVER; 
 
 
-2. Remote Source - create a remote source for your Commission application Odata resource
+2. Remote Source - create a remote source for your Commission Odata resource
 you need following details to create the remote source
-a) Commission Odata API URL - it may look something like this "https://XXXX.callidusondemand.com/TrueComp-SaaS/CommissionsService.svc/"
-b) Commission application user 
-c) Commission application password
+* Commission Odata API URL - it may look something like this "https://XXXX.callidusondemand.com/TrueComp-SaaS/CommissionsService.svc/"
+* Commission application user 
+* Commission application password
 
 Use the following SQL command to create the remote source
 https://github.com/I027369/commission_sdi/blob/master/Remote%20Source.pdf
@@ -29,7 +29,8 @@ In this example we created virtual table in the EXT schema with name "VT_Pipelin
 ![Virtual table ](https://github.com/I027369/commission_sdi/blob/master/Pipeline%20Virtual%20Table.png)
 
 
-4. Now we need to enter a new record in the virtual table which we created in the previous step. It will create a new pipeline execution schedule. For this activity we will create a new stored procedure in the EXT schema with the name "PipelineRun" as shown in the following link. The procedure inserts a new record in the "VT_Pipeline" virtual table. This stored procedure takes the parameter for batch name which we will pass to procedure when we create flowgraph. Depending on the use case you can already provide the batch name in the procedure. If you inspect the stored procedure you will find that in the procedure we are setting value of various parameter like start date schedule to be 30 seconds from the current time and stage type is "ValidateAndTransfer"
+4. Now we need to enter a new record in the virtual table which we created in the previous step. It will create a new pipeline run. For this activity we will create a new stored procedure in the EXT schema with the name "PipelineRun" as shown in the following link. The procedure inserts a new record in the "VT_Pipeline" virtual table. This stored procedure takes the parameter for batch name which we will pass to procedure when we create flowgraph. Depending on the use case you can already provide the batch name in the procedure, if required. If you inspect the stored procedure you will find that in the procedure we are setting value of various parameter like start date schedule to be 30 seconds from the current time and stage type is "ValidateAndTransfer".
+
 You can find the documentation of the Odata API at the following location
 https://XXXX.callidusondemand.com/APIDocument/odata/
 replace XXXX with your tenant number. Based on your use case you can choose the payloads as described in the documentation by adjusting the stored procedure accordingly.
@@ -37,7 +38,7 @@ replace XXXX with your tenant number. Based on your use case you can choose the 
 
 https://github.com/I027369/commission_sdi/blob/master/Pipeline%20Procedure.pdf
 
-You can execute the store procedure to check if it is working and able to insert the data in the virtual table. If run successfully you can find a new record will be created in the Commission Pipeline run. You can also find this record in the Pipeline Summary UI on SAP Commission application. 
+You can execute the store procedure to check if it is working and able to insert the data in the virtual table. If stored procedure run successfully you can check a new record will be created in the Commission Pipeline run. You can also find this record in the Pipeline Summary UI in SAP Commission application. 
 
 5. Provide Grant - Now we need to provide "Execute" grant on the stored procedure to the Web IDE user. You can see the following grant file as an example. 
 https://github.com/I027369/commission_sdi/blob/master/GrantFile.pdf
