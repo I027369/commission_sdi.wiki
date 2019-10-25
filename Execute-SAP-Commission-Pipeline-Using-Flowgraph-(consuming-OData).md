@@ -57,4 +57,6 @@ In the procedure name select the synonym which you created in step 6. In the map
 ![flowgraph configuration](https://github.com/I027369/commission_sdi/blob/master/Flowgraph%20Configuration.png)
 
 
+Note - As this flowgraph execute the procedure containing INSERT statement therefore change the flowgraph runtime behavior to "Procedure". Open the flowgraph "Properties" and under "Setting" you can find "Runtime Behavior Type" drop down.
+
 8. Save and deploy the flowgraph. Execute the flowgraph to create a new Pipeline run to import the data from stage table to main table.
