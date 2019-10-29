@@ -28,7 +28,7 @@ Sometime "Start" button is not enabled or "Schedule" button is not visible in DP
 Check following help documentation to know about the DP Agent Task Monitor UI tables
 https://help.sap.com/viewer/d60a5abb34d246cdb4ab7a4f6b9e3c93/2.0_SPS03/en-US/5ca650491f794b4d8059bc9e22ff1f52.html
 
-Note - We don't support status notification, monitoring alerts and retention period for data
+Note - Configuring Status Notification, Monitoring Alerts and Retention Period for data are not supported.
 
 
 Steps to schedule the flowgraphs
