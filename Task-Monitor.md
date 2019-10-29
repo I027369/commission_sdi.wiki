@@ -24,10 +24,23 @@ Sometime "Start" button is not enabled or "Schedule" button is not visible in DP
 6. Logoff/logon on DP Agent task monitor URL again and schedules button should be visible.
 
 
+
 Check following help documentation to know about the DP Agent Task Monitor UI tables
 https://help.sap.com/viewer/d60a5abb34d246cdb4ab7a4f6b9e3c93/2.0_SPS03/en-US/5ca650491f794b4d8059bc9e22ff1f52.html
 
 Note - We don't support status notification, monitoring alerts and retention period for data
+
+
+Steps to schedule the flowgraphs
+1. Select the flowgraph task in Task Overview table.
+2. Click the Schedules button. The Schedules dialog appears.
+3. To create a new schedule for the task, click Add.
+   Select the frequency (once or recurring), interval if recurring (year, month, week, day, hour, minute, second), and the time (local, not server time or UTC) for the object execution.
+   Click Schedule. The new schedule is added to the list of schedules for the object.
+4. To remove an existing schedule, select the schedule and click Delete.
+   The schedule is removed from the list of schedules for the object.
+5. Close the Schedules dialog.
+
 
 
 
