@@ -2,10 +2,8 @@ DP Agent Task Monitor is the tool to monitor and schedule the modeled flowgraphs
 
 URL for DP Agent Task Monitor -
 
-https://<hana host name>/sap/hana/im/dp/monitor/index.html?view=IMTaskMonitor
+https:// hana host name/sap/hana/im/dp/monitor/index.html?view=IMTaskMonitor
 
-
-Note - There is an exception for flowgraph with runtime behavior "Procedure" which has procedure with DML statements like INSERT, DELETE or UPDATE. Such flowgraph is not available in the DP Agent Task Monitor. For scheduling such flowgraph you can use Job Scheduler feature of XSA.
 
 ![Task Monitor](https://github.com/I027369/commission_sdi/blob/master/TaskMonitorImages/TaskMonitor.png)
 
@@ -67,6 +65,11 @@ drop table "#PRIVILEGES";
 6. Now you should be able to see all the flowgraph which are part of your WebIDE project in the DP Agent task monitor if you login with DPCONN user.
 
 
+
+
+Note - There is an exception for flowgraph with runtime behavior "Procedure" which has procedure with DML statements like INSERT, DELETE or UPDATE. Such flowgraph is not visible in the DP Agent Task Monitor. For scheduling such flowgraph you can use Job Scheduler feature of XSA.
+
+
 Steps to schedule the flowgraphs
 ---------------------------------
 
@@ -79,7 +82,6 @@ Steps to schedule the flowgraphs
 4. To remove an existing schedule, select the schedule and click Delete.
    The schedule is removed from the list of schedules for the object.
 5. Close the Schedules dialog.
-
 
 
 
