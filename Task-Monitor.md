@@ -41,16 +41,28 @@ Customers usually login to DP Agent task monitor using DPCONN user. This user by
 3. Right click on the HDI Container and Open SQL Console (Admin)
 4. In the opened SQL Console we will execute following SQL command to provide the grants to DPCONN user. Adjust you user name in case it is not DPCONN. In this example our Web IDE project is OCTDEMO and Hana Module name in Web IDE project is "OCTMOD" hence the schema name is "OCTDEMO_HDI_OCTMOD_1#DI". The name of schema is formed like this - "ProjectName_HDI_HanaModuleName_1#DI". Replace your project name and Hana module name in "ProjectName_HDI_HanaModuleName_1#DI" to get your schema name. 
 
+
+--------------------------------------------------------------------
 set schema OCTDEMO_HDI_OCTMOD_1#DI
+
 create local temporary column table "#PRIVILEGES" like "_SYS_DI"."TT_SCHEMA_PRIVILEGES";
+
 insert into "#PRIVILEGES" ("PRIVILEGE_NAME", "PRINCIPAL_SCHEMA_NAME", "PRINCIPAL_NAME") values ('SELECT', '', 'DPCONN');
+
 insert into "#PRIVILEGES" ("PRIVILEGE_NAME", "PRINCIPAL_SCHEMA_NAME", "PRINCIPAL_NAME") values ('INSERT', '', 'DPCONN');
+
 insert into "#PRIVILEGES" ("PRIVILEGE_NAME", "PRINCIPAL_SCHEMA_NAME", "PRINCIPAL_NAME") values ('UPDATE', '', 'DPCONN');
+
 insert into "#PRIVILEGES" ("PRIVILEGE_NAME", "PRINCIPAL_SCHEMA_NAME", "PRINCIPAL_NAME") values ('DELETE', '', 'DPCONN');
+
 insert into "#PRIVILEGES" ("PRIVILEGE_NAME", "PRINCIPAL_SCHEMA_NAME", "PRINCIPAL_NAME") values (EXECUTE, '', 'DPCONN');
+
 call "OCTDEMO_HDI_OCTMOD_1#DI"."GRANT_CONTAINER_SCHEMA_PRIVILEGES"("#PRIVILEGES", "_SYS_DI"."T_NO_PARAMETERS", ?, ?, ?);
+
 drop table "#PRIVILEGES"; 
 
+
+--------------------------------------------------------------------------
 5. The last SQL statement above is to drop the table and is optional.
 6. Now you should be able to see all the flowgraph which are part of your WebIDE project in the DP Agent task monitor if you login with DPCONN user.
 
