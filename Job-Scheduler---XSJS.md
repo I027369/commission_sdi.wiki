@@ -16,6 +16,8 @@ a) It is having logic to executer the Hana based stored procedure
 
 b) It is having CRON job definition
 
+When you deploy the Node JS application for the first time you need to ask the support team to enable the application URL so that it can be called by CRON job.
+
 3. Stored Procedure - There should already stored procedure available which you want to execute on any scheduler. This stored procedure could be generated/deployed out of flow graph or it could be created manually
 
 Check the following video tutorial which helps in creating such an application. Modify you project appropriately for executing the stored procedure instead.
