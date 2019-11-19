@@ -18,3 +18,8 @@ b) It is having CRON job definition
 Check the following video tutorial which helps in creating such an application. Modify you project appropriately for executing the stored procedure instead.
 
 https://www.youtube.com/watch?v=sLRqzcymSWs
+
+
+You can also take a look at the following sample project
+
+https://github.com/I027369/commission_sdi/blob/master/JobSchedule_New.zip
