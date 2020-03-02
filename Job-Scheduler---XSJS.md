@@ -28,3 +28,6 @@ https://www.youtube.com/watch?v=sLRqzcymSWs
 You can also take a look at the following sample project
 
 https://github.com/I027369/commission_sdi/blob/master/JobSchedule_New.zip
+
+
+Logging Information - Note that you will have to write the logic to log the success/failure information to some logging table in the EXT schema. This table data can be extracted to check log information.
