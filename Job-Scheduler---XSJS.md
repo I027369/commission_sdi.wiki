@@ -8,7 +8,9 @@ In SAP Commission data migration use case there is scenario of calling Odata API
 
 As shown in this picture above we need 3 components
 
-1. Job scheduler and CRON job - The pre-requisite is that Job Scheduler is enabled on the Hana Server. It is service on the XSA. You should have access the URL which can launch Job Scheduler dashboard for your space. You should also be knowing the name of the Job Scheduler enabled in your space. this information is needed while creating Node JS application. Next thing is to create a CRON job using Node JS application. 
+1. Job scheduler and CRON job - The pre-requisite is that Job Scheduler is enabled on the Hana Server. It is service on the XSA. You should have access the URL which can launch Job Scheduler dashboard for your space. The URL for the Job Scheduler would like following
+https://jobscheduler-dashboard.XXXX.calliduscloud.com
+You should also be knowing the name of the Job Scheduler enabled in your space. this information is needed while creating Node JS application. Next thing is to create a CRON job using Node JS application. 
 
 2. Node JS application - We need to create a Node JS application which is having two parts 
 
