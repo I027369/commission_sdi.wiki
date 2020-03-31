@@ -32,4 +32,39 @@ You can also take a look at the following sample project
 https://github.com/I027369/commission_sdi/blob/master/JobSchedule_New.zip
 
 
-Logging Information - Note that you will have to write the logic to log the success/failure information to some logging table in the EXT schema. This table data can be extracted to check log information.
+Logging Information - Note that you will have to write the logic to log the success/failure information to some logging table in the EXT schema. This table data can be extracted to check log information. 
+
+For example following steps describe how you can create log details
+
+Step 1. Create a table e.g. "Activity_Log" with following attribute - UUID, DateTime, Varchar (255), Varchar (255), Varchar (255), Varchar (255)
+
+Step 2. Create a procedure e.g. SP_ACTIVITY_LOG
+
+Step 3. In your stored procedure call SP_ACTIVITY_LOG with log details like in the below example
+
+CREATE PROCEDURE EXT.SP_LOAD_VM_CREDIT () AS
+BEGIN
+                DECLARE vLogId VARCHAR(50) = LEFT(SYSUUID,20);
+                DECLARE vTime LONGDATE = CURRENT_TIMESTAMP;
+ 
+                vTime = CURRENT_TIMESTAMP;
+                // capture log in the activity log table using procedure
+                EXT.SP_ACTIVITY_LOG(:vLogId, vTime, 'SP_LOAD_VM_CREDIT',  'START',  'VM_CREDIT',  'Procedure started');
+ 
+                // Business logic to accomplish step 1 table
+                //{
+ 
+                //}
+ 
+                vTime = CURRENT_TIMESTAMP;
+                EXT.SP_ACTIVITY_LOG(:vLogId, vTime, 'SP_LOAD_VM_CREDIT', 'TRUNCATE',  'VM_CREDIT',  ‘Step 1 completed');
+               
+                // Business logic
+                //{
+                               
+                //}
+ 
+                vTime = CURRENT_TIMESTAMP;
+                EXT.SP_ACTIVITY_LOG(:vLogId,  vTime, 'SP_LOAD_VM_CREDIT',  'END',  'VM_CREDIT',   'Procedure completed’) ;
+                COMMIT;
+END
